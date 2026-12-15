@@ -1,0 +1,6 @@
+{
+  "name": "clearcom-panel-config-generator",
+  "private": true,
+  "scripts": { "test": "node tests/run.js && node tests/feat-csv.test.js && node tests/feat-dnd.test.js && node tests/feat-usage.test.js && node tests/feat-offline.test.js && node tests/feat-ids.test.js && node tests/feat-labels.test.js && node tests/feat-diff.test.js" },
+  "devDependencies": { "playwright": "^1.48.0" }
+}
