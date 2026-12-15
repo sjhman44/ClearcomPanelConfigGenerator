@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help: Clear-Com EHX Panel Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{--bg:#121416;--card:#1b1f23;--line:#30373d;--ink:#e7eaec;--mute:#8d98a1;--amber:#f08a24;--blue:#4a8df0;font-family:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header,main{max-width:860px;margin:0 auto;padding:0 24px}
+header{padding-top:22px}
+h1{font:700 30px/1.1 "Barlow Condensed",sans-serif;margin:0}
+h2{font:600 22px "Barlow Condensed",sans-serif;margin:0 0 8px;color:var(--ink)}
+p,li{margin:0 0 8px}
+ul{margin:6px 0 10px;padding-left:22px}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.back{display:inline-block;margin:10px 0 4px;font-size:15px}
+.lead{color:var(--mute);margin:6px 0 14px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:14px 0 18px}
+nav.toc b{font:600 18px "Barlow Condensed",sans-serif;display:block;margin-bottom:6px}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+nav.toc li{break-inside:avoid;margin:0 0 3px}
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px;scroll-margin-top:12px}
+code,kbd{font:13px ui-monospace,Menlo,Consolas,monospace;background:#101315;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:#d8dee3}
+kbd{padding:0 5px}
+.note{color:var(--mute);font-size:14px}
+footer{margin:18px 0 40px}
+@media (max-width:600px){nav.toc ol{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Help: Clear-Com EHX Panel Configurator</h1>
+  <p class="lead">A short guide for building and checking EHX key configs. It is written for crew who did not build the tool.</p>
+  <a class="back" href="index.html">&larr; Back to the configurator</a>
+</header>
+
+<main>
+  <nav class="toc" aria-label="Contents">
+    <b>Contents</b>
+    <ol>
+      <li><a href="#what">What it does</a></li>
+      <li><a href="#quick">Quick start</a></li>
+      <li><a href="#import">Importing and editing a .ccl</a></li>
+      <li><a href="#vpanel">VPanel pages and Additional pages</a></li>
+      <li><a href="#behaviour">Key behaviours</a></li>
+      <li><a href="#partylines">Partyline list</a></li>
+      <li><a href="#keysets">Keysets and Panel IDs</a></li>
+      <li><a href="#undo">Undo and redo</a></li>
+      <li><a href="#bulk">Fill several keys at once</a></li>
+      <li><a href="#dnd">Drag and drop</a></li>
+      <li><a href="#where">Where each target is used</a></li>
+      <li><a href="#csv">Spreadsheet (CSV)</a></li>
+      <li><a href="#compare">Compare with a file</a></li>
+      <li><a href="#templates">Templates</a></li>
+      <li><a href="#print">Print or PDF sheet</a></li>
+      <li><a href="#keys">Keyboard shortcuts</a></li>
+      <li><a href="#offline">Offline and install</a></li>
+      <li><a href="#checks">Checks before download</a></li>
+      <li><a href="#storage">Where your data is stored</a></li>
+    </ol>
+  </nav>
+
+  <section class="sec" id="what">
+    <h2>What it does</h2>
+    <p>It builds the key configuration file (a <code>.ccl</code>) for a Clear-Com EHX panel: the VPanel (12 channels), the FSII beltpack (4 keys) or the FSE beltpack (8 keys). You choose what each key talks to, download the file, and load it into your matrix.</p>
+    <p class="note">Nothing is sent to a server. The page runs in your browser.</p>
+  </section>
+
+  <section class="sec" id="quick">
+    <h2>Quick start</h2>
+    <ul>
+      <li>Pick the panel type at the top (VPanel, FSII or FSE).</li>
+      <li>Load your partyline list: upload the JSON from your matrix, or build it with <b>Edit list</b>.</li>
+      <li>Click a key on the drawing, choose its target from the list, and repeat for the other keys.</li>
+      <li>Type a <b>Panel ID</b> (the name the panel has in your matrix), then click <b>Download config</b>.</li>
+      <li>Attach the downloaded <code>.ccl</code> file to your email to the person who loads the matrix.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="import">
+    <h2>Importing and editing an existing .ccl</h2>
+    <ul>
+      <li>Click <b>Import existing config</b> and choose the <code>.ccl</code> file. You can also drop the file anywhere on the page.</li>
+      <li>Every key is shown as it was, and you can edit it as usual. Settings the tool does not show (such as colour overrides) are kept.</li>
+      <li>If the file has a panel type the tool does not support, nothing is imported and a message says so.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="vpanel">
+    <h2>VPanel pages and the Additional pages button</h2>
+    <ul>
+      <li>The VPanel has nine pages. Use the <b>Additional pages</b> button on the drawing to open a list, or press Page Up and Page Down.</li>
+      <li>On each channel the knob sets the listen key and the lever sets the talk key.</li>
+      <li><b>Copy this page to</b> duplicates the current page, including its name, onto another page.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="behaviour">
+    <h2>Beltpack key behaviours</h2>
+    <p>Each beltpack key has a behaviour. The names below are the ones EHX uses:</p>
+    <ul>
+      <li><b>Talk / listen (mutable):</b> the usual setting. The key can be used to talk or to listen.</li>
+      <li><b>Listen only:</b> the key hears the partyline and cannot talk on it.</li>
+      <li><b>Talk only:</b> the key talks and does not listen.</li>
+      <li><b>Talk, force listen</b> and <b>Force listen only:</b> the key forces listening as well.</li>
+      <li><b>Talk while listen:</b> the other EHX option. Pick it only when your matrix setup calls for it.</li>
+    </ul>
+    <p>On the VPanel, each channel has its own listen and talk behaviour, chosen from the same list. Tick <b>Listen only (no talk key)</b> to leave the lever empty.</p>
+  </section>
+
+  <section class="sec" id="partylines">
+    <h2>Partyline list</h2>
+    <ul>
+      <li><b>Edit list</b> lets you add rows, add a range (for example CNF.0.1 to CNF.0.12), or paste a list of <code>ID, name</code> lines.</li>
+      <li><b>Upload JSON</b> loads a list exported from your matrix, shaped like <code>{"targets":[{"value":"CNF.0.3","label":"Audio"}]}</code>.</li>
+      <li><b>Copy share link</b> copies a link that opens the page with your partyline list. <b>Show QR code</b> shows the same link as a QR code.</li>
+      <li><b>Copy link to this config</b> (in the buttons under the drawing) copies a link that holds every panel and your list. Nothing is stored on a server.</li>
+      <li>Target IDs such as <code>GRP.0.1</code> work as well as partylines. Use the IDs your matrix writes; a list from the matrix is the safest choice.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="keysets">
+    <h2>Keysets and Panel IDs</h2>
+    <ul>
+      <li>The <b>Panel ID</b> is the name of the panel in the matrix. It must be filled in and must be unique within a file.</li>
+      <li><b>Add another keyset</b> creates a second panel of the same type. <b>Remove this keyset</b> deletes the current one.</li>
+      <li>When a file holds more than one keyset, the selector next to Panel ID switches between them.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="undo">
+    <h2>Undo</h2>
+    <p>Undo and Redo (buttons, or Ctrl+Z and Ctrl+Y) go back up to 100 steps across every panel. Switching panel or page does not count as a step.</p>
+  </section>
+
+  <section class="sec" id="bulk">
+    <h2>Fill several keys at once</h2>
+    <p>Open <b>Fill several keys at once</b>, choose a starting target, and <b>Fill in order</b> assigns the list in its own order to the empty keys on the current page or beltpack. Turn off <b>Only fill empty keys</b> to overwrite. <b>Clear all keys here</b> empties them.</p>
+  </section>
+
+  <section class="sec" id="dnd">
+    <h2>Drag and drop</h2>
+    <ul>
+      <li>Drag one key onto another to swap them. Hold Alt or Ctrl while dropping to copy instead. Touch works too.</li>
+      <li>Drop a <code>.ccl</code> or a partyline <code>.json</code> anywhere on the page to load it.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="where">
+    <h2>Where each target is used</h2>
+    <p>Open <b>Where each target is used</b> to see every panel, page and key that a target sits on. Use the filter box to search. Click a location to jump to that key. Unused list entries and targets that are not in your list are marked. When a key is selected, other keys with the same target get a dashed outline.</p>
+  </section>
+
+  <section class="sec" id="csv">
+    <h2>Spreadsheet (CSV)</h2>
+    <ul>
+      <li>In <b>Advanced</b>, <b>Export CSV</b> saves every panel and keyset as one spreadsheet. Edit it in Excel or Google Sheets.</li>
+      <li><b>Import CSV</b> reads it back, matching rows by Panel ID. It counts as one undo step.</li>
+      <li><b>Download each keyset separately</b> saves one <code>.ccl</code> per keyset.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="compare">
+    <h2>Compare with a file</h2>
+    <p>In <b>Advanced</b>, <b>Compare with a file</b> lists what differs between your current config and a <code>.ccl</code> you pick. Nothing is changed or loaded.</p>
+  </section>
+
+  <section class="sec" id="templates">
+    <h2>Templates</h2>
+    <p>In <b>Advanced</b>, <b>Save current config as template</b> stores every panel in this browser under a name. Pick it from the list and <b>Load</b> to start from it later, or <b>Delete</b> to remove it.</p>
+  </section>
+
+  <section class="sec" id="print">
+    <h2>Print or PDF sheet</h2>
+    <p><b>Print / PDF sheet</b> makes a one-page sheet per panel (or per VPanel page) showing what each key does. Use your browser's Save as PDF to keep it. It needs at least one key assigned.</p>
+  </section>
+
+  <section class="sec" id="keys">
+    <h2>Keyboard shortcuts</h2>
+    <ul>
+      <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> <kbd>&uarr;</kbd> <kbd>&darr;</kbd>: move between keys</li>
+      <li><kbd>Delete</kbd> or <kbd>Backspace</kbd>: clear the selected key</li>
+      <li><kbd>Page Up</kbd> and <kbd>Page Down</kbd>: change VPanel page</li>
+      <li><kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Y</kbd>: undo and redo</li>
+      <li><kbd>?</kbd>: show or hide the list of shortcuts</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="offline">
+    <h2>Offline and install</h2>
+    <ul>
+      <li>After one visit over https, the page keeps working with no connection.</li>
+      <li>You can install it as an app from your browser menu. Online, it always fetches the latest version.</li>
+      <li>This help page is saved for offline use only after you have opened it once while online.</li>
+    </ul>
+  </section>
+
+  <section class="sec" id="checks">
+    <h2>Checks before download</h2>
+    <p>Before a download, the page warns about a target that is not in your list, an empty Panel ID, a panel with no keys, and a Panel ID used twice in a combined file. You can still download after reading the warning.</p>
+  </section>
+
+  <section class="sec" id="storage">
+    <h2>Where your data is stored</h2>
+    <p>Your work, partyline list and templates are stored only in this browser. Nothing is sent to a server. Clearing the browser's site data will remove them, so download your <code>.ccl</code> files and lists you need to keep.</p>
+  </section>
+
+  <footer>
+    <a class="back" href="index.html">&larr; Back to the configurator</a>
+  </footer>
+</main>
+</body>
+</html>

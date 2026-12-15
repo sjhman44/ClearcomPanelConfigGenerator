@@ -25,6 +25,7 @@ button.go{background:var(--amber);border-color:var(--amber);color:#1a0f02;font-w
 
 .stage{background:#0b0d0f;border:1px solid var(--line);border-radius:6px;padding:14px 10px}
 #bp{display:block;width:100%;height:auto;margin:0 auto}
+.stage{overflow-x:auto}   /* small screens: the drawing keeps a usable size and scrolls sideways */
 .hint{color:var(--mute);font-size:14px;margin:10px 0 18px}
 
 /* beltpack drawings */
@@ -93,3 +94,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .combo-btn{position:absolute;right:1px;top:1px;bottom:1px;width:32px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:0 4px 4px 0;line-height:1}
 .combo-btn:hover{color:var(--ink);background:#20262b}
 input[type=number]{color:var(--ink);background:#101315;border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+
+/* compare table, bulk fill, print sheet */
+table.cmp{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+#cmpOut{overflow-x:auto}
+#bulk{margin:14px 0}
+#printArea{display:none}
+@media print{
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block!important;background:#fff;color:#000;font-family:Arial,sans-serif}
+ #printArea h1{font-size:18pt;margin:0 0 4pt}
+ #printArea h2{font-size:12pt;margin:14pt 0 6pt}
+ #printArea section{break-inside:avoid;page-break-inside:avoid}
+ #printArea table.grid{width:100%;border-collapse:collapse;table-layout:fixed}
+ #printArea td{border:1px solid #000;padding:6pt;vertical-align:top;height:54pt;font-size:9pt}
+ #printArea td b{display:block;font-size:8pt;color:#444}
+ #printArea td .nm{display:block;font-size:11pt;font-weight:bold}
+ #printArea td small{display:block;color:#444}
+ #printArea td em{display:block;font-size:8pt}
+}
+#fVModes:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+#fVModes .hint{grid-column:1/-1;margin:2px 0 0}
+@media print{
+ html,body{background:#fff!important}
+ #printArea section,#printArea td{background:#fff!important;color:#000!important;border-color:#000}
+ #printArea section{border:0!important;padding:0!important;margin:0!important}
+ #printArea td small,#printArea td b{color:#444!important}
+}

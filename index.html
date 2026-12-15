@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f08a24">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 </head>
 <body>
 <header>
@@ -81,21 +84,47 @@
         <label for="md">Key behaviour</label>
         <select id="md"></select>
       </div>
+      <div id="fVModes" hidden>
+        <label for="mdL">Listen key behaviour (knob)</label>
+        <label for="mdT">Talk key behaviour (lever)</label>
+        <select id="mdL"></select>
+        <select id="mdT"></select>
+        <p class="hint">These are the same settings as the beltpack key behaviours. The defaults are what a normal VPanel uses.</p>
+      </div>
       <div id="fLo" hidden><label class="chk"><input type="checkbox" id="lo"> Listen only (no talk key)</label></div>
     </div>
     <button type="button" id="clr">Clear this key</button>
   </section>
 
+  <details id="bulk">
+    <summary>Fill several keys at once</summary>
+    <div class="fields">
+      <div><label for="bkStart">Start with this target</label><select id="bkStart"></select></div>
+      <div><label class="chk"><input type="checkbox" id="bkEmpty" checked> Only fill empty keys</label></div>
+    </div>
+    <p class="hint">Assigns the partyline list, in its own order, to <span id="bkWhere"></span>.</p>
+    <button type="button" id="bkGo">Fill in order</button>
+    <button type="button" id="bkClr">Clear all keys here</button>
+  </details>
+
   <section class="actions">
     <div>
       <label for="nm" id="nml">Panel ID</label>
       <input id="nm" autocomplete="off">
+      <select id="slotSel" aria-label="Keyset in this file" hidden></select>
     </div>
     <div class="btns">
       <button type="button" class="go" id="dl">Download config</button>
       <button type="button" id="imb">Import existing config</button>
       <input type="file" id="im" accept=".ccl,.xml" hidden>
+      <button type="button" id="undoBtn" disabled title="Undo (Ctrl+Z)">Undo</button>
+      <button type="button" id="redoBtn" disabled title="Redo (Ctrl+Y)">Redo</button>
       <button type="button" id="rs">Reset</button>
+      <button type="button" id="printBtn">Print / PDF sheet</button>
+      <button type="button" id="shareAllBtn">Copy link to this config</button>
+      <button type="button" id="addKs">Add another keyset</button>
+      <button type="button" id="delKs" hidden>Remove this keyset</button>
+      <select id="cpPage" aria-label="Copy this page to another page" hidden></select>
     </div>
   </section>
 
@@ -109,12 +138,39 @@
     <p class="hint">Experimental. Most users should use <b>Download config</b> above. Each panel keeps its own panel type, so every block can only be applied to a matching panel. Only panels with assigned keys can be included.</p>
     <div id="combo"></div>
     <button type="button" id="dlAll" disabled>Download combined file</button>
+    <h3>Compare with a file</h3>
+    <p class="hint">Pick a .ccl and see what differs from your current config. Nothing is changed or loaded.</p>
+    <button type="button" id="cmpBtn">Compare with a file…</button>
+    <input type="file" id="cmpIn" accept=".ccl,.xml" hidden>
+    <div id="cmpOut" hidden></div>
+    <h3>Templates</h3>
+    <p class="hint">Save the whole config (every panel) in this browser and start from it later.</p>
+    <div class="fields"><div><label for="tplName">Template name</label><input id="tplName" autocomplete="off" placeholder="IC_2 standard"></div></div>
+    <button type="button" id="tplSave">Save current config as template</button>
+    <div class="fields"><div><label for="tplSel">Saved templates</label><select id="tplSel"></select></div></div>
+    <button type="button" id="tplLoad">Load</button> <button type="button" id="tplDel">Delete</button>
     <h3>Config preview</h3>
     <pre id="pv"></pre>
   </details>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
-<script src="js/app.js"></script>
+<div id="printArea" aria-hidden="true"></div>
+<script src="js/vendor/qrious.min.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/draw.js"></script>
+<script src="js/core/editor.js"></script>
+<script src="js/core/partylines.js"></script>
+<script src="js/core/export.js"></script>
+<script src="js/core/import.js"></script>
+<script src="js/core/extras.js"></script>
+<script src="js/core/main.js"></script>
+<script src="js/features/csv.js"></script>
+<script src="js/features/dnd.js"></script>
+<script src="js/features/usage.js"></script>
+<script src="js/features/offline.js"></script>
+<script src="js/features/ids.js"></script>
+<script src="js/features/labels.js"></script>
+<script src="js/features/diff.js"></script>
+<script src="js/features/help.js"></script>
 </body>
 </html>
